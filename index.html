@@ -138,7 +138,7 @@ function render(){
     const du=document.createElement('div');du.className='due';du.textContent=s.text;
     info.append(nm,mt,du);info.onclick=()=>openForm(t.id);
     const b=document.createElement('button');b.className='done';b.textContent='Erledigt';
-    b.onclick=async()=>{await run(sb.from('tasks').update({last:iso(today()),last_by:me}).eq('id',t.id))};
+    b.onclick=async()=>{if(!confirm('„'+t.name+'“ wirklich als erledigt markieren?'))return;await run(sb.from('tasks').update({last:iso(today()),last_by:me}).eq('id',t.id))};
     el.append(info,b);list.append(el);
   });
 }
